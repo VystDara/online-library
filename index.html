@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Онлайн-библиотека | Книги как на Ozon</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 (бесплатно) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>Онлайн-библиотека</h1>
+        </div>
+        <div id="auth-buttons">
+            <button id="register-btn"><i class="fas fa-user-plus"></i> Регистрация</button>
+            <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Вход</button>
+            <button id="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Поиск по названию, автору или жанру...">
+                <button id="search-btn">Найти</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="results" class="books-grid"></div>
+            <aside id="favorites-sidebar">
+                <div class="favorites-header">
+                    <i class="fas fa-heart"></i>
+                    <h3>Избранное</h3>
+                </div>
+                <div id="favorites-list" class="favorites-list"></div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Модалка регистрации/входа -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-card">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Регистрация</h2>
+            <input type="text" id="auth-username" placeholder="Логин">
+            <input type="password" id="auth-password" placeholder="Пароль">
+            <button id="auth-submit">Зарегистрироваться</button>
+        </div>
+    </div>
+
+    <!-- Модалка книги (детали + отзывы) -->
+    <div id="book-modal" class="modal">
+        <div class="modal-card book-modal-card">
+            <span class="close">&times;</span>
+            <div id="book-details"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
